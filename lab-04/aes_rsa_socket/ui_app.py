@@ -59,7 +59,7 @@ class AesRsaChatApp:
         self.chat_area = scrolledtext.ScrolledText(self.root, state=tk.DISABLED, wrap=tk.WORD, padx=8, pady=8)
         self.chat_area.pack(fill=tk.BOTH, expand=True, padx=10, pady=(0, 8))
 
-        bottom_frame = tk.Frame(self.root, padx=10, pady=(0, 10))
+        bottom_frame = tk.Frame(self.root, padx=10, pady=8)
         bottom_frame.pack(fill=tk.X)
 
         self.msg_entry = tk.Entry(bottom_frame)
