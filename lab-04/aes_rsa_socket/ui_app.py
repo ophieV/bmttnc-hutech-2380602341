@@ -56,11 +56,8 @@ class AesRsaChatApp:
         self.status_var = tk.StringVar(value="Status: Disconnected")
         tk.Label(top_frame, textvariable=self.status_var, fg="#333").pack(side=tk.LEFT, padx=8)
 
-        self.chat_area = scrolledtext.ScrolledText(self.root, state=tk.DISABLED, wrap=tk.WORD, padx=8, pady=8)
-        self.chat_area.pack(fill=tk.BOTH, expand=True, padx=10, pady=(0, 8))
-
         bottom_frame = tk.Frame(self.root, padx=10, pady=8)
-        bottom_frame.pack(fill=tk.X)
+        bottom_frame.pack(side=tk.BOTTOM, fill=tk.X)
 
         self.msg_entry = tk.Entry(bottom_frame)
         self.msg_entry.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 6))
@@ -68,6 +65,9 @@ class AesRsaChatApp:
 
         self.btn_send = tk.Button(bottom_frame, text="Send", command=self.send_message, width=10)
         self.btn_send.pack(side=tk.RIGHT)
+
+        self.chat_area = scrolledtext.ScrolledText(self.root, height=15, state=tk.DISABLED, wrap=tk.WORD, padx=8, pady=8)
+        self.chat_area.pack(fill=tk.BOTH, expand=True, padx=10, pady=(0, 4))
 
     def log(self, text: str) -> None:
         def _append() -> None:
